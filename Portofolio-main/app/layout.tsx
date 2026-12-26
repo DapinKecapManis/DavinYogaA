@@ -8,11 +8,13 @@ import PageTransition from "@/components/layout/PageTransition";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
-const metaDescription = `Portofolio resmi ${profile.name} (${profile.digitalName}), mahasiswa Sistem Informasi dan pengembang aplikasi web serta mobile.`;
+const metaDescription = `Portofolio resmi ${profile.name} (${profile.digitalName}), mahasiswa Sistem Informasi yang tertarik pada pengembangan aplikasi web, mobile, dan teknologi digital.`;
+const metaTitle = `${profile.name} | ${profile.digitalName} — Portofolio`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${siteUrl}/#person`,
   name: profile.name,
   alternateName: profile.digitalName,
   url: siteUrl,
@@ -24,7 +26,7 @@ const personJsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    default: metaTitle,
     template: `%s | ${profile.digitalName}`,
   },
   description: metaDescription,
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: siteUrl,
-    title: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    title: metaTitle,
     description: metaDescription,
     siteName: profile.digitalName,
     images: [
@@ -55,13 +57,13 @@ export const metadata: Metadata = {
         url: "/images/og-image.svg",
         width: 1200,
         height: 630,
-        alt: profile.name,
+        alt: `${profile.name} — ${profile.digitalName}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    title: metaTitle,
     description: metaDescription,
     images: ["/images/og-image.svg"],
   },
