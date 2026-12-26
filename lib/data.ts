@@ -2,6 +2,7 @@ import { Certificate, Project, Skill, TimelineItem } from "./types";
 
 export const profile = {
   name: "Davin Yoga Ardiyansyah",
+  digitalName: "DapinKecapManis",
   title: "Information Systems Student",
   university: "Universitas Islam Negeri Sunan Ampel Surabaya",
   universityShort: "UINSA Surabaya",

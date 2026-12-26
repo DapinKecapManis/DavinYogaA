@@ -36,11 +36,14 @@ npm run start
 
 ## 🌐 Deploy
 
-Project ini sudah "deploy-ready" untuk [Vercel](https://vercel.com):
+Project ini siap di-deploy ke [Vercel](https://vercel.com):
 
 1. Push repository ini ke GitHub.
 2. Import project di Vercel.
-3. Vercel akan otomatis mendeteksi Next.js dan men-deploy tanpa konfigurasi tambahan.
+3. Pastikan **Root Directory** project memakai root repository ini, yaitu `.`. Vercel akan mendeteksi Next.js dari `package.json` di root.
+4. Tambahkan `davinyoga.my.id` sebagai custom domain project dan tetapkan sebagai **Primary Domain**. Pastikan `www.davinyoga.my.id` diarahkan ke domain apex, bukan sebaliknya. Arahkan DNS secara manual sesuai instruksi Vercel; DNS tidak diubah oleh project ini. Middleware mengalihkan host `*.vercel.app` ke domain utama dengan status 308.
+5. Setelah deployment, pastikan sitemap dan robots memakai `https://davinyoga.my.id`, lalu pastikan `https://davinyoga.my.id/google6e10dbe5761386c5.html` mengembalikan HTTP 200.
+6. Verifikasi domain di Google Search Console, lalu kirim sitemap `https://davinyoga.my.id/sitemap.xml`.
 
 ## 🛠️ Yang perlu kamu ganti sebelum publish
 
@@ -51,7 +54,7 @@ Project ini sudah "deploy-ready" untuk [Vercel](https://vercel.com):
 | Link repo & demo tiap project | `lib/data.ts` → array `projects` |
 | Thumbnail & screenshot project (saat ini placeholder SVG) | `public/images/projects/` |
 | Gambar sertifikat asli (saat ini placeholder SVG) | `public/images/certificates/` |
-| Domain untuk SEO (`metadataBase`, sitemap, robots) | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` |
+| Domain kanonis `https://davinyoga.my.id` untuk SEO, sitemap, robots, dan redirect Vercel | Sudah dikonfigurasi di `lib/site.ts`, metadata App Router, sitemap, robots, dan `middleware.ts` |
 | Form contact (saat ini simulasi, belum terhubung ke backend/email) | `components/sections/Contact.tsx` — hubungkan ke API route, Formspree, atau EmailJS |
 
 ## 📁 Struktur folder

@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
 import { projects } from "@/lib/data";
-
-const siteUrl = "https://davinyoga.dev";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectRoutes = projects.map((project) => ({

@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="brand" x1="14%" y1="8%" x2="86%" y2="92%">
       <stop offset="0%" stop-color="#6C63FF"/>
       <stop offset="100%" stop-color="#00E5FF"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="#050816"/>
-  <circle cx="32" cy="32" r="22" fill="url(#fg)" opacity="0.25"/>
-  <text x="50%" y="58%" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="30" fill="url(#fg)">D</text>
+  <path
+    d="M18 15h11c10.2 0 17 6.9 17 17s-6.8 17-17 17H18V15Zm8 7v20h3c5.6 0 9-3.7 9-10s-3.4-10-9-10h-3Z"
+    fill="url(#brand)"
+    fill-rule="evenodd"
+  />
 </svg>
