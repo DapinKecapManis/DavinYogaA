@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/data";
 import ProjectDetailView from "@/components/sections/ProjectDetailView";
+import { siteUrl } from "@/lib/site";
 
 interface ProjectPageProps {
   params: { slug: string };
@@ -18,7 +19,12 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   return {
     title: `${project.name} — Project Detail`,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
+      type: "article",
+      url: `${siteUrl}/projects/${project.slug}`,
       title: project.name,
       description: project.description,
       images: [{ url: project.thumbnail }],

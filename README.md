@@ -41,7 +41,7 @@ Project ini siap di-deploy ke [Vercel](https://vercel.com):
 1. Push repository ini ke GitHub.
 2. Import project di Vercel.
 3. Pastikan **Root Directory** project memakai root repository ini, yaitu `.`. Vercel akan mendeteksi Next.js dari `package.json` di root.
-4. Tambahkan `davinyoga.my.id` sebagai custom domain project dan tetapkan sebagai **Primary Domain**. Pastikan `www.davinyoga.my.id` diarahkan ke domain apex, bukan sebaliknya. Arahkan DNS secara manual sesuai instruksi Vercel; DNS tidak diubah oleh project ini. Middleware mengalihkan host `*.vercel.app` ke domain utama dengan status 308.
+4. Tetapkan `davinyoga.my.id` sebagai domain Production/utama di Vercel dan atur `www.davinyoga.my.id` untuk redirect ke domain apex. Pastikan domain apex tidak diarahkan kembali ke `www` agar tidak terjadi loop. Pertahankan domain Production `.vercel.app`; middleware tidak mengalihkan host tersebut. Di **Settings → Deployment Protection**, pastikan domain Production dapat diakses publik. URL deployment unik dapat tetap dilindungi SSO oleh pengaturan Vercel. Arahkan DNS secara manual sesuai instruksi Vercel; DNS tidak diubah oleh project ini. Middleware mengalihkan `www.davinyoga.my.id` ke domain utama dengan status 308.
 5. Setelah deployment, pastikan sitemap dan robots memakai `https://davinyoga.my.id`, lalu pastikan `https://davinyoga.my.id/google6e10dbe5761386c5.html` mengembalikan HTTP 200.
 6. Verifikasi domain di Google Search Console, lalu kirim sitemap `https://davinyoga.my.id/sitemap.xml`.
 
