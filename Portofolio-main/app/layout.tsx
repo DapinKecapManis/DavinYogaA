@@ -6,18 +6,34 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 import CustomCursor from "@/components/layout/CustomCursor";
 import PageTransition from "@/components/layout/PageTransition";
 import { profile } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
 
-const siteUrl = "https://davinyoga.dev";
+const metaDescription = `Portofolio resmi ${profile.name} (${profile.digitalName}), mahasiswa Sistem Informasi dan pengembang aplikasi web serta mobile.`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.digitalName,
+  url: siteUrl,
+  jobTitle: profile.title,
+  description: metaDescription,
+  sameAs: [profile.github],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — Information Systems Student & Developer`,
-    template: `%s | ${profile.name}`,
+    default: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    template: `%s | ${profile.digitalName}`,
   },
-  description: profile.heroDescription,
+  description: metaDescription,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Davin Yoga Ardiyansyah",
+    "DapinKecapManis",
     "Information Systems Student",
     "UINSA Surabaya",
     "Web Developer",
@@ -31,9 +47,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: siteUrl,
-    title: `${profile.name} — Information Systems Student & Developer`,
-    description: profile.heroDescription,
-    siteName: profile.name,
+    title: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    description: metaDescription,
+    siteName: profile.digitalName,
     images: [
       {
         url: "/images/og-image.svg",
@@ -45,8 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Information Systems Student & Developer`,
-    description: profile.heroDescription,
+    title: `${profile.name} | ${profile.digitalName} — Portfolio`,
+    description: metaDescription,
     images: ["/images/og-image.svg"],
   },
   robots: {
@@ -54,7 +70,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
 };
 
@@ -72,6 +88,10 @@ export default function RootLayout({
   return (
     <html lang="id">
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

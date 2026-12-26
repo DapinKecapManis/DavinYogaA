@@ -41,6 +41,8 @@ Project ini sudah "deploy-ready" untuk [Vercel](https://vercel.com):
 1. Push repository ini ke GitHub.
 2. Import project di Vercel.
 3. Vercel akan otomatis mendeteksi Next.js dan men-deploy tanpa konfigurasi tambahan.
+4. Tambahkan `davinyoga.my.id` sebagai custom domain project di Vercel, tetapkan domain apex itu sebagai **Primary Domain**, dan arahkan DNS secara manual sesuai instruksi Vercel. Jika `www.davinyoga.my.id` juga ditambahkan, atur Vercel agar mengarah ke domain apex. Middleware mengalihkan host `*.vercel.app` ke domain utama dengan status 308.
+5. Verifikasi `https://davinyoga.my.id/google6e10dbe5761386c5.html` di Google Search Console, lalu kirim sitemap `https://davinyoga.my.id/sitemap.xml`.
 
 ## 🛠️ Yang perlu kamu ganti sebelum publish
 
@@ -51,7 +53,7 @@ Project ini sudah "deploy-ready" untuk [Vercel](https://vercel.com):
 | Link repo & demo tiap project | `lib/data.ts` → array `projects` |
 | Thumbnail & screenshot project (saat ini placeholder SVG) | `public/images/projects/` |
 | Gambar sertifikat asli (saat ini placeholder SVG) | `public/images/certificates/` |
-| Domain untuk SEO (`metadataBase`, sitemap, robots) | `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` |
+| Domain kanonis untuk SEO, sitemap, robots, dan redirect Vercel | `lib/site.ts`, `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, `middleware.ts` |
 | Form contact (saat ini simulasi, belum terhubung ke backend/email) | `components/sections/Contact.tsx` — hubungkan ke API route, Formspree, atau EmailJS |
 
 ## 📁 Struktur folder
